@@ -87,10 +87,16 @@ done:
 # ---------------------------------------------------------------------
     .globl multiply
 multiply:
-    # TODO: replace the next line with your code.
-    mov    $0,%eax
+    movl    $0, %eax        # y = 0
+    movl    $0, %ecx        # i = 0
+    jmp     multiply_test
+loop:
+    addl    %edi, %eax      
+    addl    $1, %ecx        
+test:
+    cmpl    %esi, %ecx      # compare i with n
+    jl      multiply_loop   # keep going while i < n
     ret
-
 # ---------------------------------------------------------------------
 # Part B2: Fibonacci
 #
