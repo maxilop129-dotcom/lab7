@@ -10,15 +10,26 @@
 // Part A3: In plain words, mystery1 ...
 //
 int mystery1_c(int x) {
-    // TODO: write this in C.
-    (void)x;   // delete this line when you start
-    return 0;
+    if (x < 0) {
+        return 0;
+    }
+    if (x > 100) {
+        return 100;
+    }
+    return x;
 }
 
 // Part B3: In plain words, mystery2 ...
 //
 int mystery2_c(int n) {
-    // TODO: write this in C.
-    (void)n;   // delete this line when you start
-    return 0;
+    int i = 1;
+    int count = 0;
+
+    // keep doubling i until it's not less than n
+    while (i < n) {
+        i = i * 2;
+        count++;
+    }
+
+    return count;
 }
