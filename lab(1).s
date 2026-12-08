@@ -120,9 +120,19 @@ test:
 # ---------------------------------------------------------------------
     .globl fib_at_least
 fib_at_least:
-    # TODO: replace the next line with your code.
-    mov    $0,%eax
-    ret
+    movl    $0, %ecx        # x = 0
+    movl    $1, %eax        # y = 1
+    jmp     whileCondition
 
+insideLoop:
+    movl    %ecx, %edx      # z = x
+    addl    %eax, %edx      # z = x + y
+    movl    %eax, %ecx      # x = y
+    movl    %edx, %eax      # y = z
+
+whileCondition:
+    cmpl    %edi, %eax      # compare y with limit
+    jl      insideLoop      # while y < limit
+    ret
 # (This last line just tells the linker this file needs nothing special.)
     .section .note.GNU-stack,"",@progbits
