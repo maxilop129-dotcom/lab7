@@ -17,8 +17,6 @@
 #   gcc -Wall -o tests tests.c lab.s mystery.s mystery.c
 #   ./tests
 
-    .text
-
 # ---------------------------------------------------------------------
 # Part A1: the bigger one
 #
@@ -33,10 +31,12 @@
 # ---------------------------------------------------------------------
     .globl max2
 max2:
-    # TODO: replace the next line with your code.
-    mov    $0,%eax
+    cmpl %esi, %edi      # x compared to y (computes x - y)
+    jle  done            # x <= y: skip the assignment
+    movl %edi, %esi      # y = x
+done:
+    movl %esi, %eax      # return y
     ret
-
 # ---------------------------------------------------------------------
 # Part A2: movie tickets
 #
@@ -54,12 +54,21 @@ max2:
 #
 #   age arrives in %edi. Put the price straight into %eax.
 # ---------------------------------------------------------------------
-    .globl ticket_price
+.globl ticket_price
 ticket_price:
-    # TODO: replace the next line with your code.
-    mov    $0,%eax
+    cmpl $12, %eax          # compare age with 12
+    jl   child              # if age < 12
+    cmpl $65, %eax          # compare age with 65
+    jl   adult              # else if age < 65
+    movl $7, %edx           # else: senior
+    jmp  done
+child:
+    movl $5, %edx
+    jmp  done
+adult:
+    movl $12, %edx
+done:
     ret
-
 # ---------------------------------------------------------------------
 # Part B1: multiplying without multiplying
 #
